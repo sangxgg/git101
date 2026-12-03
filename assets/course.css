@@ -61,6 +61,8 @@ footer { padding: 0 0 40px; color: var(--muted); font-size: 14px; }
 .state-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 20px 0; }
 .state-grid > div { padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); }
 .state-grid p { margin: 5px 0 0; }
+.lesson-illustration { margin: 24px 0; }
+.lesson-illustration img { display: block; width: 100%; height: auto; }
 .deep h3 { margin-top: 26px; }
 .version-figure { margin: 24px 0; scroll-margin-top: 16px; }
 .version-figure figcaption { margin-bottom: 10px; font-weight: 600; }
