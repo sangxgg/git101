@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 4 课｜创建本地仓库和第一次提交</title><link rel="stylesheet" href="../assets/course.css"></head>
+<body><header><div><span class="tag">GIT &amp; GITHUB · 零基础实践课</span><h1>第 4 课｜创建本地仓库和第一次提交</h1><p>把练习项目的初稿留成第一版</p></div></header><main>
+<nav aria-label="课程导航"><a href="../index.html">← 返回课程首页</a><a href="0003-setup.html">上一课</a><a href="0005-daily.html">下一课 →</a></nav>
+
+<section><h2>先给初稿留一条记录</h2><p>上一课，我们打开了 <code>my-writing-skill</code>，里面有 Skill 规则和项目说明。接下来要修改它们，先把当前初稿记录下来，之后就可以回看。</p><p>这一课完成的是<strong>本地提交</strong>。做完后，记录在自己的电脑上；发布到 GitHub 是第 7 课的事。</p></section>
+<section><h2>第一步：让 Git 管理这个文件夹</h2><p>先看 VS Code 左侧，确认打开的根目录是练习副本 <code>my-writing-skill</code>，而不是 Documents 或其他项目。如果源代码管理已经显示某个仓库，先检查仓库根目录，不要重复初始化。</p><ol><li>打开“源代码管理”，点击“初始化存储库”。找不到按钮时，打开命令面板，搜索 <code>Git: Initialize Repository</code>。</li><li>查看“更改”列表。初次加入的 <code>SKILL.md</code> 和 <code>README.md</code> 通常标有 <code>U</code>，表示 Git 尚未跟踪这些新文件。</li></ol><p>如果出现大量陌生文件，先检查打开的目录，不要直接全部暂存。初始化只是建立仓库，还没有生成第一条提交。</p></section>
+<section><h2>第二步：检查并暂存初稿</h2><p>分别打开两个文件，确认都是愿意用于练习的内容，没有密码、私人信息或不打算分享的资料。</p><ol><li>在“更改”中，把鼠标移到 <code>SKILL.md</code> 旁边，点击“+”；再对 <code>README.md</code> 做同样的事。</li><li>检查“已暂存的更改”：两个文件都应出现在这里。如果只选了一个，另一个仍在“更改”中。</li></ol><p>误选了文件？点击已暂存文件旁的“−”可以取消暂存，文件内容不会因此被删除。</p></section>
+<section><h2>第三步：提交并核对</h2><ol><li>在消息框输入 <code>创建写作 Skill 初稿</code>，点击“提交”。如果提示设置作者姓名和邮箱，按界面指引完成后重试。</li><li>在源代码管理图表或 <code>SKILL.md</code> 的时间线中找到这条提交，打开查看，确认两个文件都被记录。本次文件不应再有待提交的更改。</li></ol><p>现在初稿有了第一条本地记录。之后可以继续修改当前文件，旧记录仍然可以查看。</p><details><summary>停一下：提交完成后，GitHub 上一定有这个项目吗？</summary><p>不一定。刚才只创建了本地记录，还需要发布或关联远程并推送，GitHub 才会收到相应提交。</p></details><details><summary>请 Agent 先检查</summary><pre>请只读检查当前 Git 仓库的根目录、文件状态和已暂存内容，告诉我这次提交会包含哪些文件；不要修改或提交。</pre><p>把报告与 VS Code 中显示的根目录和已暂存文件对照。如果提交失败，也可以提供不含密码或令牌的报错，请它解释。</p></details></section>
+<section><h2>练一练</h2><p>完成第一次提交后，找到提交说明，打开记录，确认里面包含两个练习文件。再说说：为什么初始化前要检查根目录？</p><details><summary>查看思路</summary><p>因为 Git 从所选文件夹开始管理；选到上一级可能把其他项目也包括进来。</p></details></section>
+<nav aria-label="课程导航"><a href="../index.html">← 返回课程首页</a><a href="0003-setup.html">上一课</a><a href="0005-daily.html">下一课 →</a></nav>
+</main><footer>课程可离线阅读。界面可能随软件版本改变。</footer></body></html>

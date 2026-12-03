@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 10 课｜请 Agent 帮忙：检查、执行、核对</title><link rel="stylesheet" href="../assets/course.css"></head>
+<body><header><div><span class="tag">GIT &amp; GITHUB · 零基础实践课</span><h1>第 10 课｜请 Agent 帮忙：检查、执行、核对</h1><p>把任务说清楚，再到对应位置核对</p></div></header><main>
+<nav aria-label="课程导航"><a href="../index.html">← 返回课程首页</a><a href="0009-clone.html">上一课</a><a href="0011-branches.html">下一课 →</a></nav>
+
+<section><h2>Agent 改完文件，接下来做什么？</h2><p>假设你请 Agent 修改了写作 Skill。它说“改好了”，这时当前文件可能变了，但不代表已经提交，更不代表 GitHub 已经收到。</p><p>我们把事情分成三步：先请它检查，自己核对；再明确委托的动作；最后到相应位置确认结果。</p></section>
+<section><h2>第一步：请它只读检查</h2><p>先让 Agent 说明现在的状态，不急着让它提交：</p><pre>请只读检查当前 Git 仓库：
+1. 项目路径和当前分支是什么？
+2. SKILL.md 和 README.md 分别改了什么？哪些已暂存？
+3. 是否有不相关或可能不适合分享的内容？
+4. 建议如何分组提交，并说明与远程的同步状态。
+不要修改文件、提交、推送或丢弃更改。</pre><p>收到报告后，在 VS Code 中查看文件差异，分别检查已暂存和未暂存内容。把 Agent 说的变化与实际文字对照；不清楚的地方，请它指出具体文件和依据。</p></section>
+<section><h2>第二步：明确要它做什么</h2><p>假设检查后，你只想提交 <code>SKILL.md</code> 中已核对的修改，其他文件暂时不动。可以这样委托：</p><pre>请只提交 SKILL.md 中刚才核对过的修改，其他文件保持现状，暂时不要推送。提交后报告提交编号、实际包含的文件和验证依据。</pre><p>如果还希望推送，要明确目标仓库和分支。Codex、WorkBuddy 等 Agent 的界面和权限不同，能否访问本地仓库或 GitHub 取决于环境与授权；遇到不认识的操作，可以先请它解释影响。</p></section>
+<section><h2>第三步：按动作核对结果</h2><div class="state-grid"><div><strong>修改了文件</strong><p>在差异视图看实际文字，确认没有无关改动。</p></div><div><strong>创建了提交</strong><p>在本地历史查看提交编号、说明和包含的文件。</p></div><div><strong>推送到了远程</strong><p>打开 GitHub 的目标仓库和分支，检查提交与文件。</p></div></div><p>Agent 说“完成了”时，先问清完成的是哪一步，再查看对应的证据。如果它无法访问远程，就不能仅凭本地结果断定网页已经更新。</p><p>需要请 Agent 解释错误时，可以提供不含敏感信息的提示；不要在聊天里粘贴密码、令牌或密钥。</p></section>
+<section><h2>练一练</h2><p>请 Agent 只读检查练习仓库，并在 VS Code 核对它对文件变化的描述。如果它说“已经提交”，你还需要确认什么？</p><details><summary>查看思路</summary><p>检查本地提交实际包含的内容，再单独确认是否推送。提交本身既不代表推送成功，也不代表仓库变为公开。</p></details><p>把不一致之处反馈给 Agent，请它重新检查；根据实际差异决定下一步，再复查结果。</p></section>
+<nav aria-label="课程导航"><a href="../index.html">← 返回课程首页</a><a href="0009-clone.html">上一课</a><a href="0011-branches.html">下一课 →</a></nav>
+</main><footer>课程可离线阅读。界面可能随软件版本改变。</footer></body></html>

@@ -1,0 +1,20 @@
+# 默认不跟踪本地资料或临时文件；按需为课程资源添加例外。
+/*
+
+# 课程网页及其资源。
+!/.gitignore
+!/index.html
+!/lessons/
+!/assets/
+!/reference/
+/reference/*
+!/reference/skill-practice-seed/
+
+# 系统、编辑器和敏感文件不应随课程发布。
+.DS_Store
+**/.DS_Store
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/node_modules/

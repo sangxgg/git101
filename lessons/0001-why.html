@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第 1 课｜为什么需要 Git 和 GitHub？</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <link rel="stylesheet" href="../assets/lesson-01.css">
+  <script src="../assets/lesson-01.js" defer></script>
+</head>
+<body class="lesson-one">
+<header>
+  <div>
+    <span class="tag">GIT &amp; GITHUB · 零基础实践课</span>
+    <h1>第 1 课｜为什么需要 Git 和 GitHub？</h1>
+    <p>一份文件改了又改，以前写过的内容去哪儿找？</p>
+  </div>
+</header>
+<main>
+  <nav aria-label="课程导航">
+    <a href="../index.html">← 返回课程首页</a>
+    <a href="0002-concepts.html">下一课 →</a>
+  </nav>
+
+  <section class="lesson-intro">
+    <h2>先从你熟悉的“留个旧版”说起</h2>
+    <p>写方案时，你可能存过“初稿”“修改版”“最终版”。留下这些文件，是因为你担心：万一后面改得不好，还能找到以前写的内容。Git 就是用来帮你管理这些版本的，但省去你存3份的麻烦。这一课，我们跟着一份文件，看它怎样留下旧版、找回一句误删的话，再把版本记录存到网上。学完后，你可以用这个例子说清楚：为什么需要版本记录，Git 和 GitHub 各做什么，以及保存、提交和推送分别改变了哪里。</p>
+    <p class="reading-note">本节课先看懂过程，无需安装软件或输入命令。第 3 课准备工具，第 4 课开始实际操作。</p>
+  </section>
+
+  <section id="keep-copies">
+    <span class="section-step">01 · 先看找回历史版本,用老方法怎么解决</span>
+    <h2>改过三轮，你想找回之前的内容</h2>
+    <p>假设你为 Agent 编写一个写作 Skill，规则保存在文本文件 <code>SKILL.md</code> 里。</p>
+    <p>初稿写好后，你又改了两轮。为了保留旧内容，先把初稿命名为 <code>SKILL-1.md</code>。准备修改时，复制出 <code>SKILL-2.md</code>，在副本上改；再改一轮，就复制出 <code>SKILL-3.md</code>。最后，项目文件夹里有了三份文件：</p>
+
+    <figure class="lesson-diagram folder-figure">
+      <figcaption>图 1 · 手动留副本：三份文件，都放在同一个项目文件夹里</figcaption>
+      <div class="folder-window">
+        <div class="folder-title"><span aria-hidden="true">▰</span> 写作 Skill /</div>
+        <ul class="folder-files">
+          <li><span class="file-icon" aria-hidden="true">MD</span><code>SKILL-1.md</code><span>初稿，留着</span></li>
+          <li><span class="file-icon" aria-hidden="true">MD</span><code>SKILL-2.md</code><span>修改版，留着</span></li>
+          <li class="active-file"><span class="file-icon" aria-hidden="true">MD</span><code>SKILL-3.md</code><span>最新一版，正在用</span></li>
+        </ul>
+      </div>
+      <p class="diagram-note">每份文件都是一个副本。想知道某一版写了什么，就打开对应的文件。</p>
+    </figure>
+
+    <p>现在打开这三份文件，看看里面的规则。<strong>按箭头读，每次只看哪里变了。</strong></p>
+    <figure class="lesson-diagram">
+      <figcaption>图 2 · 打开三份文件，看看每一轮改了什么</figcaption>
+      <ol class="snapshot-row">
+        <li class="paper">
+          <span class="paper-label">第一版 · 初稿</span>
+          <h3>SKILL-1.md</h3>
+          <p class="rule">面向普通读者，少用术语。</p>
+          <p class="change-label">先写下读者要求</p>
+        </li>
+        <li class="paper">
+          <span class="paper-label">第二版 · 加一句</span>
+          <h3>SKILL-2.md</h3>
+          <p class="rule">面向普通读者，少用术语。</p>
+          <p class="rule added"><span>新增</span>语气自然，像面对面解释。</p>
+        </li>
+        <li class="paper">
+          <span class="paper-label">第三版 · 误删一句</span>
+          <h3>SKILL-3.md</h3>
+          <p class="rule removed"><span>误删</span><del>面向普通读者，少用术语。</del></p>
+          <p class="rule">语气自然，像面对面解释。</p>
+        </li>
+      </ol>
+      <p class="diagram-note">删除线是为了让你看出少了什么。实际的第三版文件里，已经没有第一句。</p>
+    </figure>
+
+    <p>现在，你想把“面向普通读者，少用术语”找回来。因为第二版还在，打开 <code>SKILL-2.md</code>，复制这句话，再补进正在使用的 <code>SKILL-3.md</code> 就行。</p>
+    <p>像这样，<strong>留下不同时间的版本，方便查看、比较和找回内容，就叫版本管理，也叫版本控制。</strong></p>
+    <h3>既然留副本就行，为什么还需要 Git？</h3>
+    <p>三份文件还好找。如果改了三十轮，你得分清哪份是当前版本，还得打开旧文件，才能知道每次改了什么。文件夹里再多几份文档，要一起留住同一轮修改，手动整理就更费事了。</p>
+    <p>这就像玩游戏时手动存档：玩到一个阶段，先存个档，再继续玩。修改文件也可以这样：完成一轮修改，留下一版，再继续改。需要查看旧内容时，就去找之前留下的记录。Git 就能帮我们做这件事。</p>
+  </section>
+
+  <section id="git-history">
+    <span class="section-step">02 · 换成 Git，会有什么不同？</span>
+    <h2>继续改同一份文件，把旧版本留在历史里</h2>
+    <p><strong>Git 是安装在电脑上的版本管理软件。</strong>现在我们让它来管理刚才的写作规则，重新走一遍那三轮修改。</p>
+    <p>这次，我们一直修改同一份 <code>SKILL.md</code>，不再复制出 <code>SKILL-1.md</code>、<code>SKILL-2.md</code> 和 <code>SKILL-3.md</code>。想保留的版本交给 Git 记录。</p>
+    <p>完成初稿后，我们请 Git 记录一下；加入语气要求后，再记录一下。第三次整理后也做了一次记录，只是当时没有发现误删。这样，三版内容就都留在 Git 的历史里。</p>
+
+    <figure class="lesson-diagram">
+      <figcaption>图 3 · 用 Git 管理：一份当前文件，加上可以回看的版本记录</figcaption>
+      <div class="computer-box">
+        <div class="place-label">你的电脑 · 写作 Skill 项目文件夹</div>
+        <div class="file-history-layout">
+          <div class="paper current-paper">
+            <span class="paper-label">平时打开并修改的文件</span>
+            <h3>SKILL.md</h3>
+            <p class="rule">语气自然，像面对面解释。</p>
+            <p class="change-label">当前是第三版，缺少读者要求</p>
+          </div>
+          <div class="history-box">
+            <h3>Git 保存历史版本记录</h3>
+            <ol class="history-list">
+              <li><strong>记录 1 · 完成初稿</strong><span>有读者要求</span></li>
+              <li><strong>记录 2 · 加入语气要求</strong><span>有读者要求 + 语气要求</span></li>
+              <li><strong>记录 3 · 整理写作规则</strong><span>只剩语气要求</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <p class="diagram-note">先看左边：当前文件只有一份。再看右边：每个版本的内容都在，也都可以打开查看。</p>
+    </figure>
+
+    <p>刚才说的“请 Git 记录一下”，正式名称叫<strong>提交（Commit）</strong>。每次提交可以看作给项目中要记录的文件状态拍一张快照：记录 2 留下的是当时选定的内容，所以打开它，能看到那时的两句规则。</p>
+    <p>提交时还可以写一句说明，例如“加入语气要求”。翻历史时，说明能帮助你辨认记录；它不是文件内容本身。如果项目里还有其他需要一起管理的文件，也可以在同一次提交中记录它们的状态。</p>
+    <p>让 Git 管理起来的这个项目，叫<strong>仓库（Repository）</strong>。图中这个仓库在你的电脑上，所以也叫<strong>本地仓库</strong>。“本地”就是自己的电脑。</p>
+    <div class="note">上图能留下三条记录，正式因为我们每一轮都专门用Git做了提交。</div>
+    <details class="pause-check">
+      <summary>停一下：第三次修改之后，第二版还在吗？</summary>
+      <p>在。第二版已经做过提交，改当前文件不会自动改掉那条旧记录。即使当前文件少了一句话，仍能从旧记录里查看它。</p>
+    </details>
+  </section>
+
+  <section id="recover-a-line">
+    <span class="section-step">03 · 用记录解决刚才的问题</span>
+    <h2>打开第二版，把需要的那句话补回来</h2>
+    <p>回到最开始的问题：当前的 <code>SKILL.md</code> 缺少读者要求。手动留副本时，我们去找 <code>SKILL-2.md</code>；现在，去 Git 历史里找“加入语气要求”这条提交。</p>
+
+    <figure class="lesson-diagram">
+      <figcaption>图 4 · 从旧记录取一句话，补到当前文件</figcaption>
+      <div class="restore-layout">
+        <div class="paper">
+          <span class="paper-label">打开记录 2，查看当时的 SKILL.md</span>
+          <h3>第二版的内容</h3>
+          <p class="rule selected-rule">面向普通读者，少用术语。</p>
+          <p class="rule">语气自然，像面对面解释。</p>
+        </div>
+        <div class="copy-direction"><span aria-hidden="true">→</span>复制读者要求</div>
+        <div class="paper">
+          <span class="paper-label">补进现在正在编辑的 SKILL.md</span>
+          <h3>修复后的内容</h3>
+          <p class="rule added"><span>补回</span>面向普通读者，少用术语。</p>
+          <p class="rule">语气自然，像面对面解释。</p>
+        </div>
+      </div>
+    </figure>
+
+    <p>这样，误删的句子找回来了，语气要求也还在。我们可以只取回需要的内容。修复完成后，还可以再做一次提交，写上“补回读者要求”，为这次修复留下新记录。</p>
+    <p>这就是 Git 对日常工作的帮助：改之前留好记录，想查旧内容时就有地方可找。自己修改或让 AI 帮忙修改文件，都可以这样管理版本。</p>
+    <details class="pause-check">
+      <summary>停一下：如果那句话从来没有提交过呢？</summary>
+      <p>就不能指望从 Git 的提交历史里找回它。可能还要找编辑器历史或其他副本。Git 能让你回看的是已经记录下来的内容。</p>
+    </details>
+  </section>
+
+  <section id="why-github">
+    <span class="section-step">04 · 记录在电脑上，然后呢？</span>
+    <h2>想换电脑、发给同事，可以再存到 GitHub</h2>
+    <p>到这里，我们查看的文件和 Git 记录都在自己的电脑上。即使没有 GitHub，也可以在电脑上提交、查历史、找旧内容。</p>
+    <p>但如果这台电脑坏了，连项目和 Git 记录都丢了，只存在这台电脑上的那些版本也可能丢失。换台电脑继续工作，或让同事查看项目，也需要一个两边都能访问的地方。</p>
+    <p><strong>GitHub 是一个网站，可以在网上存放 Git 仓库，包括项目文件和提交历史。</strong>把电脑上的提交发送到 GitHub，这个动作叫<strong>推送（Push）</strong>。</p>
+
+    <figure class="lesson-diagram">
+      <figcaption>图 5 · 从电脑到 GitHub，中间需要一次推送</figcaption>
+      <div class="remote-layout">
+        <div class="location-card local-location">
+          <span class="place-label">在你的电脑上</span>
+          <h3>本地仓库</h3>
+          <p>项目文件<br>Git 提交历史</p>
+          <small>Git 在这里管理版本</small>
+        </div>
+        <div class="copy-direction"><span aria-hidden="true">→</span>推送 Push<br><small>发送已提交的版本</small></div>
+        <div class="location-card remote-location">
+          <span class="place-label">在网上 · GitHub</span>
+          <h3>远程仓库</h3>
+          <p>收到的项目文件<br>收到的提交历史</p>
+          <small>你和有权限的同事可查看</small>
+        </div>
+      </div>
+    </figure>
+
+    <p>图里的“远程仓库”，就是位于其他位置的 Git 仓库。在本课中，它放在 GitHub 上；GitHub 不是唯一可以存放远程仓库的地方。推送成功后，换台有访问权限的电脑，也能从那里取回已经推送的文件和记录，具体操作在后面的课程里练。</p>
+    <p>GitHub 仓库可以设置为公开或私有。发布前要检查准备分享的内容，并选择合适的可见性；公开仓库中的内容可能被任何人看到。第 7 课会练习发布前的检查。</p>
+    <p>回头看，两个工具各有用途：<strong>Git 帮你在电脑上管理版本；GitHub 提供网上存放和分享这些版本的地方。</strong>电脑里刚改好的内容，需要经过提交和推送，才会出现在 GitHub 上。</p>
+  </section>
+
+  <section id="save-commit-push">
+    <span class="section-step">05 · 把三个动作连起来看</span>
+    <h2>保存、提交、推送，分别改变了哪里？</h2>
+    <p>继续用刚才补回读者要求的例子。<strong>假设修复前，电脑里的最新提交和 GitHub 都是第三版，都缺少那句话。</strong>现在我们准备把它补回来。</p>
+    <p>下面按动作顺序看。每做一步，都检查三个地方：正在编辑的文件、电脑里的提交历史、GitHub 网页。</p>
+
+    <div class="walkthrough" id="version-walkthrough">
+      <div class="demo-controls" hidden>
+        <p id="demo-instructions">点击按钮，逐步看一句话怎样从当前文件进入历史，再到 GitHub。这里是示意演示。</p>
+        <div class="demo-buttons" role="group" aria-label="逐步查看保存、提交和推送后的状态">
+          <button type="button" data-step="0" aria-pressed="true">起点：还没修复</button>
+          <button type="button" data-step="1" aria-pressed="false">① 补回并保存</button>
+          <button type="button" data-step="2" aria-pressed="false">② 提交修复</button>
+          <button type="button" data-step="3" aria-pressed="false">③ 推送成功</button>
+        </div>
+        <div class="demo-state" aria-live="polite" aria-atomic="true">
+          <p id="demo-status" class="demo-status"></p>
+          <div class="demo-grid">
+            <div class="demo-place"><h3>电脑 · 当前文件</h3><p id="demo-file"></p></div>
+            <div class="demo-place"><h3>电脑 · 最新提交</h3><p id="demo-history"></p></div>
+            <div class="demo-place"><h3>网上 · GitHub</h3><p id="demo-remote"></p></div>
+          </div>
+          <p id="demo-explanation"></p>
+        </div>
+      </div>
+
+      <ol class="action-explanations">
+        <li>
+          <h3>保存：先改好电脑上的当前文件</h3>
+          <p>把那句话补进 <code>SKILL.md</code>，点击保存。现在打开电脑上的文件，就能看到它。Git 提交历史和 GitHub 仍然是第三版。</p>
+        </li>
+        <li>
+          <h3>提交：为这次修复留下本地记录</h3>
+          <p>选好这次要记录的修复内容，完成提交，说明写“补回读者要求”。现在，电脑上多了一条包含这句话的新记录，可以叫它第四版。GitHub 还没收到它，仍然是第三版。</p>
+        </li>
+        <li>
+          <h3>推送：把新的提交发到 GitHub</h3>
+          <p>把刚才的提交推送到对应的 GitHub 仓库。推送成功后，再去网页打开这份文件，才能看到补回的那句话；网上的提交历史里也有了这次修复记录。</p>
+        </li>
+      </ol>
+    </div>
+
+    <details>
+      <summary>展开对照表，再检查一遍</summary>
+      <table aria-label="补回读者要求后，三个位置的状态">
+        <thead><tr><th scope="col">做到哪一步</th><th scope="col">当前文件</th><th scope="col">本地最新提交</th><th scope="col">GitHub</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">补回并保存</th><td>已补回</td><td>第三版，缺这句话</td><td>第三版，缺这句话</td></tr>
+          <tr><th scope="row">提交修复</th><td>已补回</td><td>第四版，已补回</td><td>第三版，缺这句话</td></tr>
+          <tr><th scope="row">推送成功</th><td>已补回</td><td>第四版，已补回</td><td>第四版，已补回</td></tr>
+        </tbody>
+      </table>
+    </details>
+    <p class="reading-note">“第一版到第四版”是本课为了方便讲解使用的编号。Git 实际用一串标识来区分提交，不会自动替文件命名为“第四版”。</p>
+    <p>你也可以用自然语言请 Agent 帮忙，但听到它说“已经保存”或“已经提交”时，仍要分别核对：文件改好了没有？历史记下来了没有？GitHub 收到了没有？保存和提交都不等于已经推送。</p>
+  </section>
+
+  <section id="practice">
+    <span class="section-step">06 · 试着自己讲一遍</span>
+    <h2>还是这份文件，换你来判断</h2>
+    <p>先不展开答案。你能解释原因，比记住术语更有用。</p>
+    <div class="practice-question">
+      <h3>1. 当前文件少了一句话，第二版的提交里有。去哪儿找？</h3>
+      <details><summary>核对思路</summary><p>去电脑上的 Git 提交历史，打开第二版，查看那时的 <code>SKILL.md</code>。找到这句话后，可以复制进当前文件。</p></details>
+    </div>
+    <div class="practice-question">
+      <h3>2. 补回后只点了保存，新内容进 Git 历史了吗？</h3>
+      <details><summary>核对思路</summary><p>还没有形成新的提交记录。当前文件已经补回，下一步要选好这次修复内容并提交，才能在 Git 历史里留住修复后的版本。</p></details>
+    </div>
+    <div class="practice-question">
+      <h3>3. 已经提交修复，GitHub 还是第三版，先查什么？</h3>
+      <details><summary>核对思路</summary><p>先查这次新提交是否已经成功推送到正在查看的 GitHub 仓库。提交把修复记在电脑上，推送才把它发到 GitHub。</p></details>
+    </div>
+    <p>最后，用自己的话补全这两句：<strong>Git 帮我______；GitHub 帮我______。</strong>可以继续用“找回写作规则”这个例子来讲。</p>
+    <details><summary>一种说法</summary><p>Git 帮我记录写作规则的版本，误删后能查旧记录、找回原来的句子；GitHub 帮我在网上存放已推送的文件和记录，方便换电脑或让有权限的同事查看。</p></details>
+  </section>
+
+  <section>
+    <h2>学完这一课，接下来做什么？</h2>
+    <p>这一课，我们用同一份文件看到了版本记录的作用，也区分了保存、提交和推送。接下来可以做两件事：</p>
+    <ol>
+      <li>回想一份你反复修改的文档：如果误删了一段话，你现在会去哪里找旧内容？能说出具体位置即可。</li>
+      <li>进入第 2 课，继续用 <code>SKILL.md</code> 了解提交之前怎样挑选要记录的内容。这一步叫“暂存”。</li>
+    </ol>
+    <p>如果某个概念还不清楚，可以请 Agent 用你自己的文档举例解释，再对照本课的图示检查它是否区分了保存、提交和推送。</p>
+    <a class="next-lesson" href="0002-concepts.html">进入第 2 课：认识仓库、暂存和提交 →</a>
+  </section>
+
+  
+  <nav aria-label="课程导航">
+    <a href="../index.html">← 返回课程首页</a>
+    <a href="0002-concepts.html">下一课 →</a>
+  </nav>
+</main>
+<footer>课程可离线阅读。图示用于理解过程，具体操作将在后续课程练习。</footer>
+</body>
+</html>

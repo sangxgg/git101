@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 11 课｜选修：分支、合并与冲突</title><link rel="stylesheet" href="../assets/course.css"></head>
+<body><header><div><span class="tag">GIT &amp; GITHUB · 零基础实践课</span><h1>第 11 课｜选修：分支、合并与冲突</h1><p>试一条新路线，再决定怎么合回去</p></div></header><main>
+<nav aria-label="课程导航"><a href="../index.html">← 返回课程首页</a><a href="0010-agent.html">上一课</a><a href="0012-share.html">下一课 →</a></nav>
+
+<section><h2>想试新语气，又不想马上改变原来的规则</h2><p>写作 Skill 目前使用自然语气。你想试试更活泼的表达，但还不确定是否采用。可以从当前版本开出一条<strong>分支</strong>，在新分支上修改和提交，之后再决定是否把结果合回主线。</p><p>下面在练习仓库模拟；主分支常叫 <code>main</code>，你的项目实际名称可能不同。开始前确认当前修改已经妥善处理，工作区干净。</p></section>
+<section><h2>创建一条尝试路线</h2><ol><li>点击 VS Code 底部显示的当前分支名称，选择创建分支，命名 <code>try-tone</code>。确认界面显示你已切换到新分支。</li><li>在 <code>SKILL.md</code> 中把语气规则改为“语气活泼”，保存、检查差异并提交。</li><li>切回 <code>main</code>，查看同一行：它应显示主分支上的原规则。切换分支会改变工作区中受跟踪文件呈现的版本；未提交修改可能阻止切换或需要先处理。</li></ol><div class="state-grid"><div><strong>main</strong><p>仍保留原来的语气规则。</p></div><div><strong>try-tone</strong><p>有一条尝试活泼语气的提交。</p></div></div><p>合并（Merge）可以把一条分支的修改整合到目标分支。下面再做一处不同修改，用来观察 Git 无法自行判断时会发生什么。</p></section>
+<section><h2>同一行改成两种意思，会怎样？</h2><ol><li>确认当前在 <code>main</code>，把同一行改为“语气正式”，保存、检查并提交。</li><li>仍在 <code>main</code> 时，打开命令面板搜索 <code>Git: Merge Branch</code>，选择 <code>try-tone</code>，把尝试路线合入当前分支。</li><li>如果出现冲突，打开文件，阅读当前分支和传入分支的内容。VS Code 可能提供保留当前、传入、两者或合并编辑器等选项。</li><li>根据实际意图写出最终规则；保存后确认冲突标记消失、内容正确，暂存文件，按 VS Code 提示完成合并提交，再查看历史。</li></ol><p>“正式”和“活泼”不一定适合直接同时保留。你可以选一种，也可以在需求允许时写清适用场景。并非所有不同修改都会冲突；Git 能自动整合的情况不需要手动选择。</p><p>如果不确定当前是合并还是变基，或仓库里有真实工作尚未处理，先停止并了解状态。Worktree 可以让同一仓库有多个工作目录，是进阶知识，这里不需要操作。</p><details><summary>请 Agent 解释冲突</summary><pre>请只读解释当前分支、未提交工作和冲突，分别说明两边的修改及可能的合并方式；不要自动合并或删除分支。</pre><p>核对两边文字，自己确定最终规则，再完成合并并检查。</p></details></section>
+<section><h2>练一练</h2><p>在练习仓库完成一次同一行冲突。为什么不能每次都选“保留两者”？</p><details><summary>查看思路</summary><p>两边的要求可能相互矛盾。要先理解含义，决定最终内容，再确认合并后的文件和历史。</p></details></section>
+<nav aria-label="课程导航"><a href="../index.html">← 返回课程首页</a><a href="0010-agent.html">上一课</a><a href="0012-share.html">下一课 →</a></nav>
+</main><footer>课程可离线阅读。界面可能随软件版本改变。</footer></body></html>
