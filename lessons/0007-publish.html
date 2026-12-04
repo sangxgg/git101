@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 7 课｜把 Skill 发布到 GitHub</title><link rel="stylesheet" href="../assets/course.css"></head>
-<body><header><div><span class="tag">GIT &amp; GITHUB · 零基础实践课</span><h1>第 7 课｜把 Skill 发布到 GitHub</h1><p>检查内容，选择可见性，再到网页核对</p></div></header><main>
+<body><header><div><span class="tag">GIT &amp; GITHUB · 零基础实践课 v0.3.1</span><h1>第 7 课｜把 Skill 发布到 GitHub</h1><p>检查内容，选择可见性，再到网页核对</p></div></header><main>
 <nav aria-label="课程导航"><a href="../index.html">← 返回课程首页</a><a href="0006-history.html">上一课</a><a href="0008-sync.html">下一课 →</a></nav>
 
 <section><h2>本地有了记录，怎么换个地方保存？</h2><p>到现在，写作 Skill 和提交历史都在这台电脑上。把仓库发布到 GitHub 后，可以在网上保存已推送的版本，也方便之后换电脑使用。</p><p>发布完成后，我们可以打开网页Github相关项目页看到结果。</p></section>
@@ -12,4 +12,4 @@
 然后帮我测试 SSH 连接，检查当前仓库的远程地址是否指向我指定的私有仓库，并在需要时指导我使用该仓库的 SSH 地址。推送前先告诉我目标仓库和分支，让我确认。</pre><p>在 GitHub 仓库页面选择 <strong>Code → SSH</strong> 可以找到仓库的 SSH 地址。按 Agent 的提示完成配置并测试连接；确认目标仓库和分支后，再推送本地提交，并刷新 GitHub 页面核对结果。若 GitHub 仓库已有提交或推送被拒绝，先让 Agent 解释原因，不要强制推送。</p><p>只添加公钥（通常以 <code>.pub</code> 结尾）；不要把私钥、密钥密码短语或其他凭据发给 Agent，也不要提交到仓库。SSH 连接成功只表示身份验证通过，推送私有仓库还需要该账户具有写入权限。</p></li></ol></section>
 <section><h2>练一练</h2><p>假设你发现密钥曾在旧提交里出现，现在的文件已经删掉它。能否直接公开？</p><details><summary>查看思路</summary><p>不能仅凭当前文件判断。旧历史可能仍包含密钥；先暂停发布，按暴露情况处理密钥，再检查和处理历史。</p></details><p>完成练习后，用自己的话说明：本地提交和 GitHub 网页分别在哪里？你核对了哪个仓库的可见性？</p></section>
 <nav aria-label="课程导航"><a href="../index.html">← 返回课程首页</a><a href="0006-history.html">上一课</a><a href="0008-sync.html">下一课 →</a></nav>
-</main><footer>课程可离线阅读。界面可能随软件版本改变。</footer></body></html>
+</main><footer>本课程内容由 <a href="https://github.com/sangxgg/ning-skills/tree/main/ning-teach">ning-teach</a> Skill 辅助生成，由 <a href="https://github.com/sangxgg/ning-skills/tree/main/ning-polish">ning-polish</a> Skill 润色文案。</footer></body></html>

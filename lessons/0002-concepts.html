@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 2 课｜认识Git仓库的工作区、暂存和提交</title><link rel="stylesheet" href="../assets/course.css"></head>
-<body><header><div><span class="tag">GIT &amp; GITHUB · 零基础实践课</span><h1>第 2 课｜认识Git仓库的工作区、暂存和提交</h1><p>如何选择Git仓库的部分文档提交？</p></div></header><main>
+<body><header><div><span class="tag">GIT &amp; GITHUB · 零基础实践课 v0.3.1</span><h1>第 2 课｜认识Git仓库的工作区、暂存和提交</h1><p>如何选择Git仓库的部分文档提交？</p></div></header><main>
 <nav aria-label="课程导航"><a href="../index.html">← 返回课程首页</a><a href="0001-why.html">上一课</a><a href="0003-setup.html">下一课 →</a></nav>
 
 <section><h2>本节课学什么</h2><p>第一节课，我们了解了建立Git仓库，用 Git 管理一个文档，并通过“提交“动作，保存文档不同版本的过程。本节课进一步认识本地Git仓库，了解它的工作区、暂存区和提交之间的关系。</p></section>
@@ -8,4 +8,4 @@
 <section><h2>选择工作区部分内容提交</h2><p>假设你在工作区对 <code>SKILL.md</code> 进行了修改，同时也修改了 <code>README.md</code>。但这次只想对SKILL.md的修改提交，就只选 <code>SKILL.md</code> 。</p><p>存放这些被选中作为准备提交文档的地方就叫暂存区<strong>（Git命令 git add）</strong>，可以把暂存区想成提交前的准备区：你先把想提交的内容放进去，然后提交<strong>（Git命令 git commit）</strong>。</p><figure class="lesson-illustration"><img src="../pic/002-001.png" width="1920" height="819" alt="工作区中的 SKILL.md 和 README.md 都已修改，只有 SKILL.md 被暂存并提交到历史记录。"></figure><div class="state-grid"><div><strong>① 保存后</strong><p>两个文件都有修改，尚未为本次提交选内容。</p></div><div><strong>② 暂存 SKILL.md</strong><p>语气要求进入准备区；README 的修改还在工作区。</p></div><div><strong>③ 提交</strong><p>准备区的内容进入一条新的本地记录。</p></div></div><p></p><details><summary>停一下：暂存之后，在工作区又改了同一份文件，会怎样？</summary><p>暂存保留的是选中时的内容。后面新改的内容通常还在工作区；如果也想放进这次提交，就要查看差异，再次暂存。</p></details></section>
 <section><h2>想一想</h2><p>你先暂存了“语气自然”，然后把文案改成“语气清晰”。直接提交，能保证记录的是哪一句？</p><details><summary>查看思路</summary><p>已暂存的是暂存时的“语气自然”；后来的修改需要再检查并暂存，才能让最终文字进入这次提交。提交前可以分别打开已暂存和未暂存的差异查看。</p></details><p></p></details></section>
 <nav aria-label="课程导航"><a href="../index.html">← 返回课程首页</a><a href="0001-why.html">上一课</a><a href="0003-setup.html">下一课 →</a></nav>
-</main><footer>课程可离线阅读。界面可能随软件版本改变。</footer></body></html>
+</main><footer>本课程内容由 <a href="https://github.com/sangxgg/ning-skills/tree/main/ning-teach">ning-teach</a> Skill 辅助生成，由 <a href="https://github.com/sangxgg/ning-skills/tree/main/ning-polish">ning-polish</a> Skill 润色文案。</footer></body></html>
