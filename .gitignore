@@ -3,6 +3,7 @@
 
 # 课程网页及其资源。
 !/.gitignore
+!/.nojekyll
 !/index.html
 !/lessons/
 !/assets/
