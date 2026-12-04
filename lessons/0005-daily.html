@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 5 课｜日常修改：查看差异并提交</title><link rel="stylesheet" href="../assets/course.css"></head>
-<body><header><div><span class="tag">GIT &amp; GITHUB · 零基础实践课</span><h1>第 5 课｜日常修改：查看差异并提交</h1><p>每完成一轮修改，检查后留下一版</p></div></header><main>
+<body><header><div><span class="tag">GIT &amp; GITHUB · 零基础实践课</span><h1>第 5 课｜日常修改：查看差异并提交</h1><p>每完成一轮修改，提交一版</p></div></header><main>
 <nav aria-label="课程导航"><a href="../index.html">← 返回课程首页</a><a href="0004-first-commit.html">上一课</a><a href="0006-history.html">下一课 →</a></nav>
 
-<section><h2>初稿有了，接下来怎么记录修改？</h2><p>上一课留下了初稿。现在我们给 <code>SKILL.md</code> 增加两条规则，分两次记录。这样查看历史时，就能分清每一轮做了什么。</p><p>每轮都走同一条路：修改并保存 → 查看差异 → 暂存 → 写说明并提交。</p></section>
-<section><h2>第一轮：增加语气要求</h2><p>打开 <code>SKILL.md</code>，在基本要求下新增一行：“可参考范文的语气和段落节奏。”保存文件。</p><ol><li>打开“源代码管理”。<code>SKILL.md</code> 应出现在“更改”里，<code>M</code> 通常表示文件已修改。</li><li>点击文件查看差异。通常左边是比较基准，右边是修改后的内容；找到新增的那句话，确认没有意外修改。</li><li>点击文件旁的“+”暂存，再点击已暂存的文件检查。输入 <code>增加范文语气参考规则</code>，点击“提交”。</li></ol><p>这一轮完成后，初稿是版本 1；增加语气要求的提交是版本 2。当前文件里有新规则，本地历史也有了第二条记录。</p></section>
-<section><h2>第二轮：补上事实边界</h2><p>只有语气要求还不够：参考范文写法时，我们不希望把范文里的事实当成新文章的素材。继续在同一份文件中新增：“只参考范文风格，不把范文中的事实写入新文章。”</p><ol><li>保存，在“更改”中打开差异，确认增加的是这条规则。</li><li>暂存，检查已暂存内容，输入 <code>增加范文事实边界</code> 并提交。</li><li>打开历史，找到初稿、语气要求、事实边界三条记录。点开后两条，看看每一轮分别增加了什么。</li></ol><div class="note">这里是在管理规则文件的版本。规则写进 Skill 后是否达到预期，还需要用真实素材另行测试。</div><details><summary>停一下：暂存后又加了一句，直接提交会包含它吗？</summary><p>后加的内容通常还没有暂存。先分别查看已暂存和未暂存的差异，确认后再暂存需要的变化。</p></details></section>
-<section><h2>练一练：怎么写提交说明？</h2><p>对比“更新”和“增加范文事实边界”，哪一条更方便你从历史里找到这次修改？如果同时改了与 Skill 无关的会议纪要，又该怎么处理？</p><details><summary>查看思路</summary><p>具体说明能告诉你改了什么。不相关的任务通常分开提交更容易查看；如果会议纪要不属于这个项目，还要先检查是不是打开了错误目录。</p></details><p>试着修改一条自己的 Skill 规则，先看差异，再创建一条提交。完成后用历史确认说明和内容。</p><details><summary>请 Agent 帮忙检查差异</summary><pre>请解释 SKILL.md 的已暂存和未暂存变化，建议一条提交说明；先不要修改或提交。</pre><p>对照差异视图检查它的描述，再决定提交哪些内容。</p></details></section>
+<section><h2>初稿有了，接下来继续修改提交</h2><p>上一课留下了初稿。现在我们给 <code>SKILL.md</code> 增加两条规则，分两次提交。这样查看历史时，就能分清每一轮做了什么。</p><p>每轮都走同一条路：在VSCode修改文档并保存 → 查看差异 → 暂存 → 写说明并提交。整条流程都在VSCode中完成</p></section>
+<section><h2>第一轮：增加语气要求</h2><p>在VSCode打开 <code>SKILL.md</code>，在文档中新增一行：“可参考范文的语气和段落节奏。”（或任意文案）保存文件。</p><ol><li>打开“源代码管理”。<code>SKILL.md</code> 应出现在“更改”里，<code>M</code> 通常表示文件已修改。</li><li>点击文件查看差异。通常左边是比较基准，右边是修改后的内容；找到新增的那句话，确认没有意外修改。</li><li>点击文件旁的“+”暂存，再点击已暂存的文件检查。输入 <code>增加范文语气参考规则</code>，点击“提交”。</li></ol><p>这一轮完成后，本地历史应该有了第二条记录。</p></section>
+<section><h2>第二轮：继续编辑内容，补上事实边界</h2><p>继续在同一份文件中新增内容，比如：“只参考范文风格，不把范文中的事实写入新文章。”</p><ol><li>保存，在“更改”中打开差异，确认增加的是这条规则。</li><li>暂存，检查已暂存内容，输入 <code>增加范文事实边界</code> 并提交。</li><li>打开历史，找到初稿、语气要求、事实边界三条记录。点开后两条，看看每一轮分别增加了什么。</li></ol><details><summary>停一下：暂存后又加了一句，直接提交会包含它吗？</summary><p>后加的内容通常还没有暂存。先分别查看已暂存和未暂存的差异，确认后再暂存需要的变化。</p></details></section>
+<section><h2>练一练：怎么写提交说明？</h2><p>对比“更新”和“增加范文事实边界”，哪一条更方便你从历史里找到这次修改？如果同时改了与 Skill 无关的会议纪要，又该怎么处理？</p><details><summary>查看思路</summary><p>具体说明能告诉你改了什么。不相关的任务通常分开提交更容易查看；如果会议纪要不属于这个项目，还要先检查是不是打开了错误目录。</p></details></details></section>
 <nav aria-label="课程导航"><a href="../index.html">← 返回课程首页</a><a href="0004-first-commit.html">上一课</a><a href="0006-history.html">下一课 →</a></nav>
 </main><footer>课程可离线阅读。界面可能随软件版本改变。</footer></body></html>
