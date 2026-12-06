@@ -118,4 +118,6 @@ footer { padding: 0 0 40px; color: var(--muted); font-size: 14px; }
 .footer-credit { margin: 24px 0 0; }
 @media (max-width: 500px) {
   .contact-card { align-items: flex-start; flex-direction: column; gap: 24px; padding: 24px 20px; }
+  .contact-qr { text-align: left; }
+  .contact-qr img { padding: 0; }
 }
