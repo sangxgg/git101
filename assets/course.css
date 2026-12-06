@@ -105,3 +105,17 @@ footer { padding: 0 0 40px; color: var(--muted); font-size: 14px; }
   .git-figure { overflow-x: auto; }
   .git-figure svg { min-width: 620px; }
 }
+
+/* Contact details on the course home page. */
+.contact-card { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 32px 36px; border: 1px solid var(--line); background: var(--soft); }
+.contact-copy { max-width: 480px; }
+.contact-label { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+.contact-copy h2 { margin: 10px 0 12px; }
+.contact-copy p { margin: 0; color: var(--text); font-size: 15px; }
+.contact-qr { flex: 0 0 auto; margin: 0; text-align: center; }
+.contact-qr img { display: block; width: 132px; height: auto; padding: 5px; background: white; }
+.contact-qr figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; }
+.footer-credit { margin: 24px 0 0; }
+@media (max-width: 500px) {
+  .contact-card { align-items: flex-start; flex-direction: column; gap: 24px; padding: 24px 20px; }
+}
